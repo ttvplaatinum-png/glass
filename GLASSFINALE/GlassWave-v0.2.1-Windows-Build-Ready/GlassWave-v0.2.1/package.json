@@ -1,0 +1,53 @@
+{
+  "name": "glasswave-music-player",
+  "version": "0.2.1",
+  "description": "GlassWave \u2014 immersive glass music and video player for Windows",
+  "main": "main.js",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "dist": "electron-builder --win nsis --x64",
+    "postinstall": "node -e \"console.log('GlassWave dependencies installed. Use npm start to launch.')\""
+  },
+  "devDependencies": {
+    "electron": "35.0.0",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "com.glasswave.player",
+    "productName": "GlassWave",
+    "asar": true,
+    "files": [
+      "index.html",
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "GlassWave-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "GlassWave"
+    }
+  }
+}

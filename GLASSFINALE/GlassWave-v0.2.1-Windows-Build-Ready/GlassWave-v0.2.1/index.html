@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://w.soundcloud.com https://open.spotify.com; media-src https: blob:; img-src 'self' https: data: blob:;"><title>GlassWave</title><link rel="stylesheet" href="src/styles.css"></head>
+<body>
+  <div id="backdrop" class="backdrop"><div class="ambient"></div><div class="grain"></div></div>
+  <header class="topbar"><div class="brand"><span class="brand-mark">◉</span><span>glasswave</span></div><div class="top-center"><span class="live-dot"></span> YOUR MUSIC, IN MOTION</div><div class="top-actions"><button class="icon-btn" id="minimizeHint" title="About GlassWave">ⓘ</button><button class="avatar">GW</button></div></header>
+  <main class="layout">
+    <aside class="sidebar glass slim-glass">
+      <div class="side-label">YOUR SPACE</div>
+      <button class="nav active" data-view="home"><span>⌂</span> Home</button>
+      <button class="nav" data-view="library"><span>▤</span> Your library</button>
+      <button class="nav" data-view="search"><span>⌕</span> Find videos</button>
+      <div class="side-label sources-label">MUSIC SOURCES</div>
+      <button class="source" data-service="Spotify"><i class="source-dot spotify"></i> Spotify <span class="connect-state">LINK</span></button>
+      <button class="source" data-service="YouTube Music"><i class="source-dot youtube"></i> YouTube Music <span class="connect-state">LINK</span></button>
+      <button class="source" data-service="SoundCloud"><i class="source-dot soundcloud"></i> SoundCloud <span class="connect-state">LINK</span></button>
+      <div class="sidebar-bottom"><div class="side-label">NOW PLAYING</div><div class="mini-track"><div class="mini-art" id="miniArt">♪</div><div class="mini-info"><b id="miniTitle">Midnight City</b><span id="miniArtist">M83</span></div><span class="playing-bars">▂▅▃</span></div></div>
+    </aside>
+    <section class="main-area">
+      <div class="welcome-row"><div><div class="eyebrow">YOUR PERSONAL MUSIC SPACE</div><h1>Feel the <span>frequency.</span></h1><p class="subhead">Your songs. Your visuals. Your atmosphere.</p></div><button class="add-track" id="addTrack">＋ Add a song</button></div>
+      <div class="stage glass" id="stage">
+        <div class="stage-backdrop" id="stageBackdrop"><div class="stage-orb orb-one"></div><div class="stage-orb orb-two"></div><div class="stage-lines"></div></div>
+        <div class="video-layer" id="videoLayer"></div>
+        <div class="stage-shade"></div>
+        <div class="stage-head"><div class="now-tag"><span class="live-dot"></span> NOW PLAYING</div><div class="stage-actions"><button class="glass-btn" id="lyricsToggle">♫ Lyrics</button><button class="glass-btn" id="fullscreen">⛶ Fullscreen</button></div></div>
+        <div class="stage-caption"><div class="track-kicker" id="trackSource">YOUR PLAYLIST</div><h2 id="stageTitle">Midnight City</h2><p id="stageArtist">M83</p></div>
+        <div class="lyrics-panel" id="lyricsPanel"><div class="lyrics-head"><b>LYRICS</b><button id="closeLyrics">×</button></div><div id="lyricsText" class="lyrics-text">Add lyrics for this track using the song editor. Synced lyrics can be displayed here when timestamped lyrics are provided.</div></div>
+      </div>
+      <section class="playlist glass">
+        <div class="playlist-head"><div><div class="eyebrow">YOUR COLLECTION</div><h3>Up next <span id="trackCount">03 TRACKS</span></h3></div><div class="carousel-arrows"><button id="scrollLeft" aria-label="Scroll songs left">‹</button><button id="scrollRight" aria-label="Scroll songs right">›</button></div></div>
+        <div class="song-carousel" id="songCarousel" aria-label="Swipe through playlist songs"></div>
+        <div class="player-controls"><div class="control-left"><button class="tiny-control" id="shuffle" title="Shuffle">⤨</button><button class="tiny-control" id="previous" title="Previous">|◀</button></div><div class="main-controls"><button class="skip" id="back10" title="Back 10 seconds">↶</button><button class="play-button" id="playPause" aria-label="Play or pause">▶</button><button class="skip" id="forward10" title="Forward 10 seconds">↷</button></div><div class="control-right"><button class="tiny-control" id="repeat" title="Repeat">↻</button><button class="tiny-control" id="next" title="Next">▶|</button></div></div>
+        <div class="timeline-row"><span id="currentTime">0:00</span><input id="progress" type="range" min="0" max="100" value="0"><span id="duration">0:00</span><button class="volume" id="mute">◖))</button></div>
+        <div class="bottom-row"><span id="videoStatus">VISUAL MATCH · DEFAULT AMBIENCE</span><button id="editMatch" class="text-action">Change video match ↗</button></div>
+      </section>
+      <div class="footer-note">GLASSWAVE <span>•</span> MADE FOR THE WAY YOU LISTEN</div>
+    </section>
+  </main>
+  <audio id="audio"></audio>
+  <dialog id="songDialog" class="modal glass"><form method="dialog" id="songForm"><div class="modal-head"><div><div class="eyebrow">PLAYLIST EDITOR</div><h2>Add a song</h2></div><button class="close-modal" value="cancel">×</button></div><label>Song title<input id="songName" required placeholder="Song name"></label><label>Artist<input id="songArtist" required placeholder="Artist name"></label><label>Music source<select id="songSource"><option>Local / Direct link</option><option>Spotify</option><option>YouTube Music</option><option>SoundCloud</option></select></label><label>Audio URL <small>(optional direct audio link)</small><input id="audioUrl" type="url" placeholder="https://..."></label><label>Video or visualizer URL <small>(optional — YouTube or direct video)</small><input id="videoUrl" type="url" placeholder="Paste your video link"></label><label>Lyrics <small>(optional)</small><textarea id="songLyrics" rows="3" placeholder="Paste lyrics here..."></textarea></label><button class="primary-btn" type="submit">Add to playlist</button></form></dialog>
+  <dialog id="matchDialog" class="modal glass"><form method="dialog" id="matchForm"><div class="modal-head"><div><div class="eyebrow">VISUAL MATCH</div><h2>Choose your video</h2></div><button class="close-modal" value="cancel">×</button></div><p class="modal-copy">Search for an official video, live performance, alternate version, or paste a visualizer you want paired with this song.</p><label>Video / visualizer URL<input id="matchUrl" type="url" placeholder="YouTube, SoundCloud embed, or direct video URL"></label><div class="search-shortcuts"><button type="button" data-search="youtube">YouTube</button><button type="button" data-search="google">Google Videos</button><button type="button" data-search="live">Live performances</button><button type="button" data-search="official">Official video</button></div><button class="primary-btn" type="submit">Save video match</button></form></dialog>
+  <dialog id="infoDialog" class="modal glass"><form method="dialog"><div class="modal-head"><h2>About GlassWave</h2><button class="close-modal">×</button></div><p class="modal-copy">This is the first desktop prototype. Playlist editing, local playback from direct audio URLs, video matching, and the glass player interface work locally. Full Spotify / YouTube Music / SoundCloud account authorization and library syncing require their respective developer integrations and permissions.</p><button class="primary-btn">Got it</button></form></dialog>
+  <script src="src/renderer.js"></script>
+</body></html>
