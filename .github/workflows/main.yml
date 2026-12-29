@@ -1,0 +1,55 @@
+name: Build GlassWave for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'GLASSFINALE/GlassWave-v0.2.1-Windows-Build-Ready/GlassWave-v0.2.1/**'
+      - '.github/workflows/build-windows.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Windows installer
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    defaults:
+      run:
+        working-directory: GLASSFINALE/GlassWave-v0.2.1-Windows-Build-Ready/GlassWave-v0.2.1
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build Windows installer
+        run: npm run dist
+
+      - name: Verify installer was created
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem release -Filter '*.exe' -File
+          if (-not $installer) {
+            throw 'Build completed without producing a Windows installer.'
+          }
+          $installer | ForEach-Object {
+            Write-Host "Verified installer: $($_.Name) ($($_.Length) bytes)"
+          }
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: GlassWave-Windows-Installer-v0.2.1
+          path: GLASSFINALE/GlassWave-v0.2.1-Windows-Build-Ready/GlassWave-v0.2.1/release/*.exe
+          if-no-files-found: error
+          retention-days: 14
